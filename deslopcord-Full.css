@@ -1,60 +1,32 @@
 /**
- * @name deslopcord 20.08.2026 (Full)
+ * @name deslopcord 09.12.2026 (Full)
  * @author lixkote
  * @description Make Discord UI more simple, functional, and less cluttered. Remove nitro upsells and slop.
- * @version 20.08.2026
+ * @version 09.12.2026
  */
 
 /* block most of nitro adware slop */
 /* huge thanks to ridge */
 @import url(https://codeberg.org/ridge/Discord-Adblock/raw/branch/main/discord-adblock.css);
 
-/* Hide tasks buttons */
-.wrapper__553bf {
-    display: none;
-}
 
 /* Fix ugly rounded leftover on user shelf */
-.panel__5dec7, .activityPanel__5e434  {
+section[class*="panels_"] [class^="panel_"],
+section[class*="panels_"] [class*=" panel_"],
+[class*="activityPanel_"]  {
     border-start-end-radius: 0px;
     border-start-start-radius: 0px;
     border-radius: 0px;
 }
 
-/* block game adware */
-.wrapper__0d616, .wrapperVisible__0d616 {
-    display: none;
-}
-
 /* Hide the title */
-.title_edbb22 {
+[data-window-chrome="true"] > [class*="title_"] {
     display: none;
 }
 
 /* Hide stupid new nav arrows */
-.backForwardButtons__63abb {
+[class*="backForwardButtons_"] {
     display: none;
-}
-
-/* Hide useless nitro icons and mentions in settings */
-.container_a1d343,
-.nitroWheel_c5f0dc,
-.premiumIcon__67a11,
-.subtext__67a11,
-.subtext__3e443{
-    display: none;
-}
-
-
-/* Block last meadow ads */
-.trailer_f48e1f,
-.container_f48e1f{
-    display: none;
-}
-
-/* Hide setting nitro subscription settings */
-[aria-label="Ustawienia rozliczeń"] {
-    display: none !important;
 }
 
 /* Hide send a gift button */
@@ -72,8 +44,8 @@
     display: none !important;
 }
 
-/* Hide some new weird button */
-.waveButton__972a0 {
+/* Hide some new weird wave button */
+[class*="waveButton_"] {
     display: none !important;
 }
 
@@ -82,21 +54,15 @@
     display: none !important;
 }
 
-/* Hide setting nitro subscription settings */
-[aria-label="Billing Settings"] {
-    display: none !important;
-}
-
 /* Remove the app launcher button in the chat bar */
-.channelAppLauncher_e6e74f,
-.buttonContainer_e6e74f,
+[class*="channelAppLauncher_"],
 .app-launcher-entrypoint {
     display: none;
 }
 
 /* Remove float around user panel and dock it like before */
 
-.panels__5e434 {
+section[class*="panels_"] {
     flex: 0 0 auto;
     z-index: 10;
     border-bottom: 0px;
@@ -108,8 +74,8 @@
     width: calc(var(--custom-guild-sidebar-width) - var(--custom-guild-list-width) - 1px);
 }
 
-/* Replace discord logo with the messages icon from the android app */
-[class*="childWrapper__"] > svg > path {
+/* Replace discord logo with the generic messages icon from the android app */
+[class*="childWrapper_"] > svg > path {
     d: path("M0.36 22.62C-0.24 21.99 -0.12 21.53 0.94 20.31C3.03 17.96 2.89 18.38 2.2 16.82C0.68 13.44 0.52 10.45 1.72 7.45C3.15 3.84 5.2 1.9 8.96 0.66C11.48 -0.18 13.07 -0.23 15.49 0.44C19.57 1.54 22.44 4.43 23.54 8.51C25.2 14.62 21.52 20.96 15.48 22.51C13.73 22.95 12.9 23 7.15 23C1.24 23 0.73 22.98 0.36 22.62Z") !important;
     transform: scale(0.70);
     transform-origin: center;
@@ -135,16 +101,16 @@ nav[class*="guilds_"] {
     /* Guild sizing */
     defs,
     [class*="blobContainer_"],
-    [class*="listItemWrapper__"],
-    [class*="wrapper_"]:not([class*="listItem__"] > [class*="wrapper_"]),
-    svg[class*="placeholderMask__"],
-    svg:not([class*="placeholderMask__"])>foreignObject {
+    [class*="listItemWrapper_"],
+    [class*="wrapper_"]:not([class*="listItem_"] > [class*="wrapper_"]),
+    svg[class*="placeholderMask_"],
+    svg:not([class*="placeholderMask_"])>foreignObject {
         width: var(--guildbar-avatar-size) !important;
         height: var(--guildbar-avatar-size) !important;
     }
 
     /* Guild drag & drop */
-    [class*="dragInner__"] {
+    [class*="dragInner_"] {
         width: 40px;
         height: 40px;
     }
@@ -154,27 +120,27 @@ nav[class*="guilds_"] {
     }
 
     /* Guild icon sizing */
-    [class*="childWrapper__"]>svg {
+    [class*="childWrapper_"]>svg {
         width: calc(var(--guildbar-avatar-size) - 18px);
         height: calc(var(--guildbar-avatar-size) - 18px);
     }
 
     /* Border radius transitions */
-    [class*="childWrapper__"],
-    [class*="childWrapper__"] img,
+    [class*="childWrapper_"],
+    [class*="childWrapper_"] img,
     [class*="icon_"],
-    [class*="circleIconButton__"] {
+    [class*="circleIconButton_"] {
         border-radius: 50% !important;
         transition: border-radius 150ms linear;
     }
 
     /* Selected state */
-    [class*="selected__"] {
+    [class*="selected_"] {
 
-        [class*="childWrapper__"],
-        [class*="childWrapper__"] img,
+        [class*="childWrapper_"],
+        [class*="childWrapper_"] img,
         [class*="icon_"],
-        &[class*="circleIconButton__"] {
+        &[class*="circleIconButton_"] {
             border-radius: 27% !important;
         }
     }
@@ -193,7 +159,7 @@ nav[class*="guilds_"] {
     mask {
         --badge-offset: calc(var(--guildbar-avatar-size) - 40px);
 
-        &:not([class*="folderHeader__"] mask) {
+        &:not([class*="folderHeader_"] mask) {
             use[href$="-lower_badge_masks"] {
                 translate: var(--badge-offset) var(--badge-offset);
             }
@@ -205,19 +171,19 @@ nav[class*="guilds_"] {
 
     }
 
-    .wrapper_cc5dd2 > .svg_cc5dd2 foreignObject {
+    [class*="wrapper_"] > svg[class*="svg_"] foreignObject {
         mask: none;
         overflow: visible;
     }
 
 
     /* Folder styling */
-    [class*="folderPreviewWrapper__"] {
+    [class*="folderPreviewWrapper_"] {
         display: flex;
         justify-content: center;
         align-items: center;
 
-        [class*="folderPreview__"] {
+        [class*="folderPreview_"] {
             width: calc(var(--guildbar-folder-size) * (2/3) + var(--custom-folder-preview-gap));
             height: calc(var(--guildbar-folder-size) * (2/3) + var(--custom-folder-preview-gap));
         }
@@ -244,15 +210,15 @@ nav[class*="guilds_"] {
         }
     }
 
-    [class*="folderButton__"] {
+    [class*="folderButton_"] {
         overflow: visible;
     }
 
-    [class*="folderHeader__"] {
+    [class*="folderHeader_"] {
         --guildbar-avatar-size: var(--guildbar-folder-size);
     }
 
-    [class*="folderIcon__"] {
+    [class*="folderIcon_"] {
         background-color: var(--bg-mod-subtle);
 
         svg {
@@ -267,17 +233,18 @@ nav[class*="guilds_"] {
 }
 
 /* Expanded folder styling */
-[class*="isExpanded__"] {
+[class*="isExpanded_"] {
     [class*="stack_"] {
         height: auto !important;
     }
 }
 
 /* Channel header container */
-.privateChannelsHeaderContainer__99e7c {
+[class*="privateChannelsHeaderContainer_"] {
     margin-top: 6px;
 }
 
+/* TODO: old class, not found in the 09.12.2026 DOM dump - needs a new selector */
 .inner_c0bea0 {
     z-index: 103;
 }
@@ -287,21 +254,22 @@ nav[class*="guilds_"] {
 span[class*="timestampInline_"]>[aria-label^="Today at"]::before {
     content: "Today at ";
 }
-.container__37e49 {
+section[class*="panels_"] > [class*="container_"] {
     margin-inline-start: 0px;
 }
 
+/* TODO: old class, not found in the 09.12.2026 DOM dump - needs a new selector */
 .wrapper_ef3116 {
     margin-bottom: 0;
 }
 
-.tabBar__133bf .addFriend__133bf.addFriend__133bf.addFriend__133bf {
+[class*="tabBar_"] [class*="addFriend_"][class*="addFriend_"][class*="addFriend_"] {
     background-color: rgb(67, 162, 90);
     border-color: green;
     color: var(--white);
 }
 
-.sidebar__5e434:after {
+[class*="sidebar_"]:after {
     visibility: hidden;
 }
 
@@ -309,15 +277,15 @@ span[class*="timestampInline_"]>[aria-label^="Today at"]::before {
     background: transparent;
 }
 
-.stack_dbd263 {
+nav[class*="guilds_"] [class*="stack_"] {
     margin-bottom: -10;
 }
 
-.container__37e49 {
+section[class*="panels_"] > [class*="container_"] {
     border-radius: 0px;
 }
 
-.chatGradient__36d07 {
+[class*="chatGradient_"] {
     visibility: hidden;
 }
 

@@ -1,13 +1,13 @@
 /**
- * @name deslopcord 17.08.2026 (Lite)
+ * @name deslopcord 09.12.2026 (Lite)
  * @author lixkote
  * @description Make Discord UI more simple, functional, and less cluttered. Made to slightly resemble mobile discord app, or pre-2025-redesign one.
- * @version 17.08.2026
+ * @version 09.12.2026
  */
 
 /* Remove float around user panel and dock it like before */
 
-.panels__5e434 {
+section[class*="panels_"] {
     flex: 0 0 auto;
     z-index: 10;
     border-bottom: 0px;
@@ -20,7 +20,9 @@
 }
 
 /* Fix ugly rounded leftover on user shelf */
-.panel__5dec7, .activityPanel__5e434  {
+section[class*="panels_"] [class^="panel_"],
+section[class*="panels_"] [class*=" panel_"],
+[class*="activityPanel_"]  {
     border-start-end-radius: 0px;
     border-start-start-radius: 0px;
     border-radius: 0px;
@@ -46,16 +48,16 @@ nav[class*="guilds_"] {
     /* Guild sizing */
     defs,
     [class*="blobContainer_"],
-    [class*="listItemWrapper__"],
-    [class*="wrapper_"]:not([class*="listItem__"] > [class*="wrapper_"]),
-    svg[class*="placeholderMask__"],
-    svg:not([class*="placeholderMask__"])>foreignObject {
+    [class*="listItemWrapper_"],
+    [class*="wrapper_"]:not([class*="listItem_"] > [class*="wrapper_"]),
+    svg[class*="placeholderMask_"],
+    svg:not([class*="placeholderMask_"])>foreignObject {
         width: var(--guildbar-avatar-size) !important;
         height: var(--guildbar-avatar-size) !important;
     }
 
     /* Guild drag & drop */
-    [class*="dragInner__"] {
+    [class*="dragInner_"] {
         width: 40px;
         height: 40px;
     }
@@ -65,27 +67,27 @@ nav[class*="guilds_"] {
     }
 
     /* Guild icon sizing */
-    [class*="childWrapper__"]>svg {
+    [class*="childWrapper_"]>svg {
         width: calc(var(--guildbar-avatar-size) - 18px);
         height: calc(var(--guildbar-avatar-size) - 18px);
     }
 
     /* Border radius transitions */
-    [class*="childWrapper__"],
-    [class*="childWrapper__"] img,
+    [class*="childWrapper_"],
+    [class*="childWrapper_"] img,
     [class*="icon_"],
-    [class*="circleIconButton__"] {
+    [class*="circleIconButton_"] {
         border-radius: 50% !important;
         transition: border-radius 150ms linear;
     }
 
     /* Selected state */
-    [class*="selected__"] {
+    [class*="selected_"] {
 
-        [class*="childWrapper__"],
-        [class*="childWrapper__"] img,
+        [class*="childWrapper_"],
+        [class*="childWrapper_"] img,
         [class*="icon_"],
-        &[class*="circleIconButton__"] {
+        &[class*="circleIconButton_"] {
             border-radius: 27% !important;
         }
     }
@@ -104,7 +106,7 @@ nav[class*="guilds_"] {
     mask {
         --badge-offset: calc(var(--guildbar-avatar-size) - 40px);
 
-        &:not([class*="folderHeader__"] mask) {
+        &:not([class*="folderHeader_"] mask) {
             use[href$="-lower_badge_masks"] {
                 translate: var(--badge-offset) var(--badge-offset);
             }
@@ -116,19 +118,19 @@ nav[class*="guilds_"] {
 
     }
 
-    .wrapper_cc5dd2 > .svg_cc5dd2 foreignObject {
+    [class*="wrapper_"] > svg[class*="svg_"] foreignObject {
         mask: none;
         overflow: visible;
     }
 
 
     /* Folder styling */
-    [class*="folderPreviewWrapper__"] {
+    [class*="folderPreviewWrapper_"] {
         display: flex;
         justify-content: center;
         align-items: center;
 
-        [class*="folderPreview__"] {
+        [class*="folderPreview_"] {
             width: calc(var(--guildbar-folder-size) * (2/3) + var(--custom-folder-preview-gap));
             height: calc(var(--guildbar-folder-size) * (2/3) + var(--custom-folder-preview-gap));
         }
@@ -155,15 +157,15 @@ nav[class*="guilds_"] {
         }
     }
 
-    [class*="folderButton__"] {
+    [class*="folderButton_"] {
         overflow: visible;
     }
 
-    [class*="folderHeader__"] {
+    [class*="folderHeader_"] {
         --guildbar-avatar-size: var(--guildbar-folder-size);
     }
 
-    [class*="folderIcon__"] {
+    [class*="folderIcon_"] {
         background-color: var(--bg-mod-subtle);
 
         svg {
@@ -178,17 +180,18 @@ nav[class*="guilds_"] {
 }
 
 /* Expanded folder styling */
-[class*="isExpanded__"] {
+[class*="isExpanded_"] {
     [class*="stack_"] {
         height: auto !important;
     }
 }
 
 /* Channel header container */
-.privateChannelsHeaderContainer__99e7c {
+[class*="privateChannelsHeaderContainer_"] {
     margin-top: 6px;
 }
 
+/* TODO: old class, not found in the 09.12.2026 DOM dump - needs a new selector */
 .inner_c0bea0 {
     z-index: 103;
 }
@@ -198,21 +201,22 @@ nav[class*="guilds_"] {
 span[class*="timestampInline_"]>[aria-label^="Today at"]::before {
     content: "Today at ";
 }
-.container__37e49 {
+section[class*="panels_"] > [class*="container_"] {
     margin-inline-start: 0px;
 }
 
+/* TODO: old class, not found in the 09.12.2026 DOM dump - needs a new selector */
 .wrapper_ef3116 {
     margin-bottom: 0;
 }
 
-.tabBar__133bf .addFriend__133bf.addFriend__133bf.addFriend__133bf {
+[class*="tabBar_"] [class*="addFriend_"][class*="addFriend_"][class*="addFriend_"] {
     background-color: rgb(67, 162, 90);
     border-color: green;
     color: var(--white);
 }
 
-.sidebar__5e434:after {
+[class*="sidebar_"]:after {
     visibility: hidden;
 }
 
@@ -220,15 +224,15 @@ span[class*="timestampInline_"]>[aria-label^="Today at"]::before {
     background: transparent;
 }
 
-.stack_dbd263 {
+nav[class*="guilds_"] [class*="stack_"] {
     margin-bottom: -10;
 }
 
-.container__37e49 {
+section[class*="panels_"] > [class*="container_"] {
     border-radius: 0px;
 }
 
-.chatGradient__36d07 {
+[class*="chatGradient_"] {
     visibility: hidden;
 }
 

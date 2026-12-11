@@ -9,6 +9,20 @@
 /* huge thanks to ridge */
 @import url(https://codeberg.org/ridge/Discord-Adblock/raw/branch/main/discord-adblock.css);
 
+/* Hide tasks buttons */
+/* TODO: old class, not found in the 09.12.2026 DOM dump - needs a new selector */
+.wrapper__553bf {
+    display: none;
+}
+
+/* Kill the floating panel shadow that bleeds over the server list */
+section[class*="panels_"],
+section[class*="panels_"] > *,
+section[class*="panels_"]::before,
+section[class*="panels_"]::after {
+    box-shadow: none !important;
+    filter: none !important;
+}
 
 /* Fix ugly rounded leftover on user shelf */
 section[class*="panels_"] [class^="panel_"],
@@ -19,6 +33,12 @@ section[class*="panels_"] [class*=" panel_"],
     border-radius: 0px;
 }
 
+/* block game adware */
+/* TODO: old class, not found in the 09.12.2026 DOM dump - needs a new selector */
+.wrapper__0d616, .wrapperVisible__0d616 {
+    display: none;
+}
+
 /* Hide the title */
 [data-window-chrome="true"] > [class*="title_"] {
     display: none;
@@ -27,6 +47,29 @@ section[class*="panels_"] [class*=" panel_"],
 /* Hide stupid new nav arrows */
 [class*="backForwardButtons_"] {
     display: none;
+}
+
+/* Hide useless nitro icons and mentions in settings */
+/* TODO: old class, not found in the 09.12.2026 DOM dump - needs a new selector */
+.container_a1d343,
+[class*="nitroWheel_"],
+.premiumIcon__67a11,
+.subtext__67a11,
+.subtext__3e443{
+    display: none;
+}
+
+
+/* Block last meadow ads */
+/* TODO: old class, not found in the 09.12.2026 DOM dump - needs a new selector */
+.trailer_f48e1f,
+.container_f48e1f{
+    display: none;
+}
+
+/* Hide setting nitro subscription settings */
+[aria-label="Ustawienia rozliczeń"] {
+    display: none !important;
 }
 
 /* Hide send a gift button */
@@ -44,13 +87,18 @@ section[class*="panels_"] [class*=" panel_"],
     display: none !important;
 }
 
-/* Hide some new weird wave button */
+/* Hide some new weird button */
 [class*="waveButton_"] {
     display: none !important;
 }
 
 /* Hide some game ad slop */
 [aria-label="Last Meadow Online"] {
+    display: none !important;
+}
+
+/* Hide setting nitro subscription settings */
+[aria-label="Billing Settings"] {
     display: none !important;
 }
 
@@ -74,7 +122,7 @@ section[class*="panels_"] {
     width: calc(var(--custom-guild-sidebar-width) - var(--custom-guild-list-width) - 1px);
 }
 
-/* Replace discord logo with the generic messages icon from the android app */
+/* Replace discord logo with the messages icon from the android app */
 [class*="childWrapper_"] > svg > path {
     d: path("M0.36 22.62C-0.24 21.99 -0.12 21.53 0.94 20.31C3.03 17.96 2.89 18.38 2.2 16.82C0.68 13.44 0.52 10.45 1.72 7.45C3.15 3.84 5.2 1.9 8.96 0.66C11.48 -0.18 13.07 -0.23 15.49 0.44C19.57 1.54 22.44 4.43 23.54 8.51C25.2 14.62 21.52 20.96 15.48 22.51C13.73 22.95 12.9 23 7.15 23C1.24 23 0.73 22.98 0.36 22.62Z") !important;
     transform: scale(0.70);
@@ -258,9 +306,9 @@ section[class*="panels_"] > [class*="container_"] {
     margin-inline-start: 0px;
 }
 
-/* TODO: old class, not found in the 09.12.2026 DOM dump - needs a new selector */
-.wrapper_ef3116 {
-    margin-bottom: 0;
+/* Let the server list reach the bottom (no space reserved for the floating panel) */
+nav[class*="guilds_"] {
+    margin-bottom: 0 !important;
 }
 
 [class*="tabBar_"] [class*="addFriend_"][class*="addFriend_"][class*="addFriend_"] {

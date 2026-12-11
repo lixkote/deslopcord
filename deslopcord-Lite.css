@@ -19,6 +19,15 @@ section[class*="panels_"] {
     width: calc(var(--custom-guild-sidebar-width) - var(--custom-guild-list-width) - 1px);
 }
 
+/* Kill the floating panel shadow that bleeds over the server list */
+section[class*="panels_"],
+section[class*="panels_"] > *,
+section[class*="panels_"]::before,
+section[class*="panels_"]::after {
+    box-shadow: none !important;
+    filter: none !important;
+}
+
 /* Fix ugly rounded leftover on user shelf */
 section[class*="panels_"] [class^="panel_"],
 section[class*="panels_"] [class*=" panel_"],
@@ -205,9 +214,9 @@ section[class*="panels_"] > [class*="container_"] {
     margin-inline-start: 0px;
 }
 
-/* TODO: old class, not found in the 09.12.2026 DOM dump - needs a new selector */
-.wrapper_ef3116 {
-    margin-bottom: 0;
+/* Let the server list reach the bottom (no space reserved for the floating panel) */
+nav[class*="guilds_"] {
+    margin-bottom: 0 !important;
 }
 
 [class*="tabBar_"] [class*="addFriend_"][class*="addFriend_"][class*="addFriend_"] {
